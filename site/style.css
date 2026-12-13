@@ -1,3 +1,6 @@
+@font-face{font-family:InterHero;src:url(assets/InterHero.woff2);font-weight:750;font-display:swap}
+@font-face{font-family:FigtreeHero;src:url(assets/FigtreeHero.woff2);font-weight:400 500;font-display:swap}
+.hero .actions a,.byline{font-family:FigtreeHero,Arial,sans-serif}
 @font-face{font-family:Inter;src:url(assets/Inter.ttf);font-weight:400 900}
 @font-face{font-family:Figtree;src:url(assets/Figtree.ttf);font-weight:400 700}
 @font-face{font-family:Instrument;src:url(assets/InstrumentSerif.ttf)}
@@ -20,13 +23,13 @@ nav a.active{color:white;text-shadow:0 0 14px #96d9ff}
 #cover,#overview:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 #cover{filter:blur(3px) saturate(.86);transform:scale(1.045)}
 #overview:after{content:"";z-index:-1;background:linear-gradient(180deg,#01050866,transparent 30%,#01040944 70%,#030609 100%),radial-gradient(ellipse,#011121ac 8%,#02081155 55%,#01040ad9)}
-.hero{text-align:center;padding:0 16px}
+.hero{width:100%;min-width:0;text-align:center;padding:0 16px}
 .eyebrow,small,#count{font:500 11px Inter;letter-spacing:2.7px;text-transform:uppercase;color:#aedfff}
 .eyebrow{display:flex;align-items:center;justify-content:center;gap:16px;color:#d6edff}
 .eyebrow:before,.eyebrow:after{content:"";width:56px;height:1px;background:linear-gradient(90deg,transparent,#c0e7ff)}
 .eyebrow:after{transform:rotate(180deg)}
-h1{font:850 clamp(70px,10.6vw,178px)/1.12 Inter;letter-spacing:-.046em;word-spacing:.075em;padding-right:.07em;margin:20px 0 18px;background:linear-gradient(#fff 25%,#e9eef5 55%,#78879d 92%);color:transparent;background-clip:text}
-.hero p{font:400 clamp(26px,2.8vw,50px)/1.08 Instrument;letter-spacing:-.015em;text-shadow:0 2px 16px #000}
+h1{font:750 clamp(68px,7.78vw,132px)/1.1 InterHero,Arial,sans-serif;letter-spacing:-.033em;word-spacing:.075em;padding-right:.07em;margin:20px 0 18px;background:linear-gradient(#fff 25%,#e9eef5 55%,#78879d 92%);color:transparent;background-clip:text}
+.hero p{font:400 clamp(28px,3.2vw,54px)/1.14 Instrument;letter-spacing:-.015em;text-shadow:0 2px 16px #000}
 .actions{justify-content:center;gap:14px;margin-top:42px}
 .actions a,.tabs button,#compare,#replay{font-weight:500;font-size:15px;padding:14px 25px;border:1px solid #8ab6dd88;border-radius:40px;gap:9px;background:#06132280;backdrop-filter:blur(12px)}
 .actions .primary,.actions a:hover,.tabs button:hover,.tabs button[aria-pressed=true],#compare:hover,#replay:hover{background:#eaf6ff;color:#08121b;border-color:white;box-shadow:0 0 26px #389eee40}
@@ -81,12 +84,13 @@ header.open nav{display:flex;flex-direction:column;gap:24px}
 .tabs button{padding:10px 14px}
 }
 @media(max-width:600px){
-h1{font-size:14vw;margin:24px 0 20px}
-.hero p{font-size:6.1vw}
+h1{font-size:12.9vw;margin:24px 0 20px}
+.hero p{font-size:6.55vw}
 .eyebrow{font-size:10px}
 .actions{gap:7px;margin-top:32px}
-.actions a{font-size:13px;padding:12px 3vw;gap:5px}
+.actions a{font-size:13px;padding:12px 2.4vw;gap:4px;white-space:nowrap}
 .actions svg{width:15px}
+@media(max-width:360px){.actions svg{display:none}}
 .dock a,#count{display:none}
 .dock div{gap:8px}
 #overview{min-height:520px}
@@ -97,7 +101,7 @@ footer .brand{width:100%;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-.byline{margin:22px auto 0;max-width:90vw;color:#edf5ff;font-size:clamp(15px,1.25vw,19px);line-height:1.6;text-wrap:balance;text-shadow:0 1px 6px #000}
+.byline{margin:22px auto 0;max-width:90vw;color:#edf5ff;font-size:clamp(16px,1.46vw,23px);font-weight:450;line-height:1.55;text-wrap:balance;text-shadow:0 1px 6px #000}
 .mock{display:inline-block;font:500 12px Figtree;letter-spacing:.03em;color:#ffe3ad;background:#241d14e6;border:1px solid #dcb77c66;border-radius:20px;padding:5px 11px;margin:4px}
 .hero .actions{margin-top:26px}
 .links,.films,.frames{display:flex;gap:20px;flex-wrap:wrap}
@@ -127,3 +131,4 @@ pre{padding:22px;background:#0a131f;color:#cbebff;line-height:1.85;overflow:auto
 #chapters button{display:block;text-align:left;padding:17px 12px;width:100%;white-space:pre-wrap;border-bottom:1px solid #ffffff20}
 #chapters button[aria-pressed=true]{background:#0d2136;color:#b5dfff}
 @media(min-width:901px) and (max-width:990px){nav{gap:13px;font-size:14px}}
+#overview{grid-template-columns:minmax(0,1fr)}
