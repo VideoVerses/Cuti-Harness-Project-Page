@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuti Harness · Interactive Long-Form Video Creation</title>
+<link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+<header><a class="brand" href="#overview"><img src="assets/logo.svg" width="34" height="34" alt="">Cuti Harness</a>
+<nav><a href="#showreel">Films</a><a href="#walkthrough">How to use</a><a href="#method">Method</a><a href="#comparison">Comparison</a><a href="#results">Results</a><a href="#source">Code</a></nav>
+<a class="product" href="https://newai.land/cuti-harness" target="_blank" rel="noopener">Product <span>↗</span></a>
+<button id="menu" aria-expanded="false" aria-label="Toggle navigation">☰</button></header>
+<main>
+<section id="overview">
+<video id="cover" muted playsinline preload="auto" src="assets/glass-tide-turn-1.mp4" aria-hidden="true"></video>
+<div class="hero">
+<div class="eyebrow">Research Project</div>
+<h1>Cuti Harness</h1>
+<p>A Closed-Loop Framework for Interactive<br>Long-Form Video Creation</p>
+<div class="byline">Anonymous submission <span class="mock">Authors &amp; affiliations pending</span></div>
+<div class="actions">
+<a class="primary" href="#abstract"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M14 2v6h5M9 12h6M9 16h6"/></svg>Abstract</a>
+<a href="https://github.com/VideoVerses/Cuti-Harness" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 21v-4C1 17 1 7 5 6L5 2l5 2h4l5-2v4c4 2 4 11-3 11v4M8 20c-5 1-4-3-7-3"/></svg>Code</a>
+<a href="#showreel"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></svg>Showreel</a>
+</div></div>
+<div class="dock"><div><button id="play" aria-label="Play background clip">▶</button><span id="scene" aria-live="polite">Glass Tide · Turn 01</span></div>
+<a href="#showreel" aria-label="Scroll to showreel">↓</a>
+<div><span id="count">01 / 05</span><button id="prev" aria-label="Previous turn">←</button><button id="next" aria-label="Next turn">→</button></div></div>
+</section>
+<section class="wrap" id="showreel">
+<small>02 &nbsp; / &nbsp; Showreel</small>
+<h2>From a brief to a finished film.</h2>
+<p><span class="mock">Placeholder</span> An accelerated excerpt from <em>After the Rain</em> stands in for the project showreel.</p>
+<video id="reel" controls playsinline muted preload="metadata" src="assets/demo-2-trailer.mp4"></video>
+<div class="links"><a href="#walkthrough">Watch the walkthrough ↓</a><a href="#demo">Follow five turns ↓</a><a href="#gallery">Browse films ↓</a></div>
+</section>
+<section class="wrap" id="walkthrough">
+<small>02B &nbsp; / &nbsp; Video demonstration</small>
+<h2>Your first edit in Video Studio</h2>
+<p>Start with a two-shot film, change one shot and check the result before export.</p>
+<div class="split">
+<div id="recording">
+<div class="mock">Storyboard · Screen recording pending</div>
+<div class="draft" aria-live="polite"><small id="stepTime"></small><h3 id="stepTitle"></h3><p id="stepText"></p></div>
+</div>
+<div id="chapters" aria-label="Walkthrough chapters"></div>
+</div>
+<div class="links"><a href="#source">Set up Video Studio ↓</a><a href="#demo">Explore a five-turn project ↓</a></div>
+</section>
+<section id="demo" class="wrap">
+<small>03 &nbsp; / &nbsp; Interactive creation</small><h2>One film, five conversations.</h2>
+<p>Follow Glass Tide from a 15-second scene to a three-minute film. Select a turn to see how the director’s brief changed.</p>
+<div id="turns" class="tabs"></div>
+<div class="split"><video id="clip" controls playsinline muted loop></video>
+<div aria-live="polite"><small id="duration"></small><h3 id="shot"></h3><p id="prompt"></p><button id="compare">Compare with previous turn</button></div></div>
+<p class="note">Short, silent previews from the open-source demos. Times refer to the full edits. Turn 5 is accelerated.</p>
+
+</section>
+<section class="wrap" id="gallery">
+<small>04 &nbsp; / &nbsp; Video gallery</small><h2>Selected films</h2>
+<p>Explore short previews from the open-source project. The last two cards illustrate future gallery entries.</p>
+<div class="films">
+<article><video controls playsinline muted preload="metadata" src="assets/glass-tide-turn-5.mp4"></video><h3>Glass Tide</h3><p>Fantasy · Accelerated preview of the three-minute edit</p><a href="#demo" id="history">Explore the final turn ↗</a></article>
+<article><video controls playsinline muted preload="metadata" src="assets/demo-2-trailer.mp4"></video><h3>After the Rain</h3><p>Trailer · Accelerated preview of a roughly five-minute edit</p><a href="https://github.com/VideoVerses/Cuti-Harness/blob/main/docs/video-script/after-the-rain.md">Read the brief ↗</a></article>
+<article><div class="still"><img src="assets/frame15.jpeg" loading="lazy" alt="Bouquet from a benchmark example"><span class="mock">Mock · Still only</span></div><h3>In Bloom</h3><p>Product film · Reference-guided generation</p></article>
+<article><div class="still"><img src="assets/frame23.jpeg" loading="lazy" alt="Navy coat from a benchmark example"><span class="mock">Mock · Still only</span></div><h3>Two Seasons</h3><p>Fashion film · Costume continuity</p></article>
+</div></section>
+<section class="wrap" id="abstract"><small>05 &nbsp; / &nbsp; Abstract</small><h2>Editing across conversations</h2>
+<p>Interactive long-form video creation requires reasoning and planning based on observations of evolving video content. However, revising long-form videos across conversational turns requires coordinating evolving plans, historical asset versions, and ongoing production tasks.</p>
+<details><summary>Read the full abstract</summary><p>Interactive long-form video creation requires reasoning and planning based on observations of evolving video content. However, revising long-form videos across conversational turns requires coordinating evolving plans, historical asset versions, and ongoing production tasks. We present a closed-loop video harness for interactive long-form video creation that continuously observes the video creation environment and acts based on its current state. Specifically, it comprises an LLM-based harness that observes the environment, plans dynamically, and generates actions, and a video creation environment that executes these actions and updates the content. The two components interact continuously, with each decision conditioned on the latest video state. To better represent long-range dependencies in videos, we propose two directed acyclic graph (DAG) representations: a PlanDAG for planning and a VideoDAG for long-form videos, making dependencies involving objects, characters, and relationships across shots and edits explicit. For interactive editing, we introduce PlanPatch, which enables dynamic planning by producing a delta relative to the previous plan and updating only the affected parts of the PlanDAG rather than replacing the entire graph. Together, these designs support interactive, multi-turn video editing and creation. The resulting system achieves state-of-the-art results on long-form video generation benchmarks and enables dynamic, agentic video creation.</p></details>
+<div class="links"><a href="#method">Closed-loop planning ↓</a><a href="#method">Dual graphs &amp; PlanPatch ↓</a><a href="#benchmark">Multi-turn evaluation ↓</a></div>
+</section>
+<section id="method" class="wrap"><small>06 &nbsp; / &nbsp; Method</small><h2>How does a video remember an edit?</h2>
+<p>Cuti Harness observes the current project before planning its next action. Each result updates the project, so the agent can revise a shot, reuse a previous version or extend the timeline.</p>
+<div class="row"><h3>PlanDAG</h3><p>Connects production tasks so the agent knows which steps depend on an earlier decision.</p></div>
+<div class="row"><h3>VideoDAG</h3><p>Tracks versions of references, clips and edits across turns. A shot can be traced back to the assets that produced it.</p></div>
+<div class="row"><h3>PlanPatch</h3><p>Updates the affected part of the plan while preserving unrelated work.</p></div>
+<a href="assets/framework.png" target="_blank"><img loading="lazy" alt="Closed-loop workflow with PlanDAG, VideoDAG and PlanPatch. Open full size." src="assets/framework.png"></a>
+</section>
+<section class="wrap" id="capabilities"><small>07 &nbsp; / &nbsp; Capabilities</small>
+<h2>What changes? What stays?</h2>
+<div class="tabs" id="skills"></div>
+<div id="skillView" aria-live="polite"></div>
+</section>
+<section class="wrap" id="comparison"><small>08 &nbsp; / &nbsp; Comparison</small><h2>Same request, different outcomes.</h2>
+<p>Compare keyframes from the paper. Each pair shows one method’s response to the same editing task.</p>
+<div class="tabs" id="cases"></div>
+<div id="caseView" aria-live="polite"></div>
+<div class="links"><a href="assets/example1.png" target="_blank">Revision figure ↗</a><a href="assets/example2.png" target="_blank">Reuse figure ↗</a></div>
+</section>
+<section id="benchmark" class="wrap"><small>09 &nbsp; / &nbsp; Benchmark</small><h2>MultiTurnVideo-Bench</h2>
+<p>Can an agent change exactly what was requested and preserve the rest? Each turn specifies the requested edits, what must stay unchanged, the expected outputs and any assets to reuse.</p>
+<div class="stats"><div>19<span>Projects</span></div><div>5<span>Turns per project</span></div><div>95<span>Evaluated turns</span></div></div>
+<details><summary>How are turns scored?</summary><p>Turn success (TS) checks the complete request. Requirement satisfaction (ReqSat) counts individual constraints. Revision success (RS) covers editing turns. Correct reuse (CR) verifies historical assets, timeline accuracy (TA) checks shot order, and reference input accuracy (RIA) checks generation inputs.</p><a href="#results">See scores ↓</a></details>
+<details><summary>Explore the gift-box project</summary><p>Follow the references through initial generation, local revision, branching and restoration. The lower row shows which shots should survive each edit.</p><a href="assets/bench.png" target="_blank"><img loading="lazy" alt="Benchmark examples and five gift-box turns" src="assets/bench.png"></a></details></section>
+<section id="results" class="wrap"><small>10 &nbsp; / &nbsp; Experiments</small><h2>Experimental results</h2>
+<div class="tabs" id="studies"></div><div aria-live="polite"><p id="caption"></p><div class="scroll"><table></table></div><p class="note" id="legend"></p></div>
+<details><summary>Limitations</summary><p>Reusing the correct asset does not guarantee that the rendered scene matches the request. Human reviewers also gave pacing and transitions lower scores than the other criteria. Longer projects and more varied interactions remain open evaluation questions.</p></details>
+</section>
+<section class="wrap" id="source"><small>11 &nbsp; / &nbsp; Open source</small><h2>Run Cuti Harness locally.</h2>
+<p>The agent plans edits, the runtime tracks dependencies and Video Studio lets you inspect the resulting timeline. Start with Node.js 22.19+ or 24+ and pnpm 11.x. See the repository for media tools and provider setup.</p>
+<pre><code>git clone https://github.com/VideoVerses/Cuti-Harness.git
+cd Cuti-Harness
+pnpm install --frozen-lockfile
+pnpm run build
+pnpm video:setup -- --data-dir .video-agent-harness-data
+pnpm video:local -- --data-dir .video-agent-harness-data</code></pre>
+<div class="links"><a href="https://github.com/VideoVerses/Cuti-Harness">GitHub ↗</a><a href="https://github.com/VideoVerses/Cuti-Harness#clone-and-run-from-source-recommended">Setup guide ↗</a><a href="https://newai.land/cuti-harness">Product ↗</a></div>
+<p class="note">These commands follow the public repository. The exact research revision is pending.</p></section>
+</main>
+<footer><a class="brand" href="#overview"><img width="30" src="assets/logo.svg" alt="">Cuti Harness</a><a href="#abstract">Abstract</a><a href="https://github.com/VideoVerses/Cuti-Harness">GitHub ↗</a><a href="#overview">Back to top ↑</a></footer>
+<dialog><button id="close" aria-label="Close comparison">×</button><h3>Compare turns</h3><div id="pair"></div><button id="replay">Replay both</button></dialog>
+</body></html>
+
