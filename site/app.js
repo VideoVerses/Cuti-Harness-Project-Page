@@ -94,7 +94,7 @@ function study(i){
 }
 buttons('#studies',studies.map(s=>s[0]),study)
 study(0)
-$('.actions a[href="#showreel"]').onclick=()=>$('#reel').play()
+$('.actions a[href="#video"]').onclick=()=>$('#reel').play()
 $('#history').onclick=()=>select(4,true)
 document.addEventListener('play',event=>{
   if(event.target.closest('#pair'))return
@@ -133,30 +133,43 @@ buttons('#cases',examples.map(x=>x[0]),comparison)
 capability(0)
 comparison(0)
 
-const walkthroughReady=false
+const demoReady=false
 const chapters=[
- [0,'Start a project','Launch Video Studio and open the creation page. Keep the same project open for all revisions.'],
- [15,'Describe the film','“Create a 10-second film at sunrise. Show a robot approaching a flower, then watering it. Use the same robot in both shots.”'],
- [40,'Review the first cut','Play both shots. Check the robot’s appearance and the order of the actions before requesting a change.'],
- [65,'Revise one shot','“Keep the first shot unchanged. In the second shot, move closer to the flower as the water lands.”'],
- [95,'Check and export','Compare the first shot with the original, then review the new close-up. Export the approved cut as an MP4 and play it back.']
+  [0,'Overview','Watch selected films and meet Cuti Harness.'],
+  [25,'Creation','Start with a brief in Video Studio, review the plan and follow the shots into the first cut.'],
+  [55,'Revision','Change one scene, restore an earlier shot, rearrange the timeline and extend the same project.'],
+  [115,'Method','Trace one edit through PlanDAG, VideoDAG and PlanPatch to see which tasks and assets change.'],
+  [135,'Gallery','Explore more films and find the code for running Cuti Harness.']
 ]
+const reel=$('#reel')
+if(demoReady){
+  reel.poster='assets/demo.jpg'
+  reel.innerHTML='<track kind="captions" srclang="en" label="English" src="assets/demo.vtt" default>'
+}else{
+  reel.muted=true
+  reel.setAttribute('aria-label','After the Rain preview')
+}
+$('#preview').hidden=demoReady
+reel.src=demoReady?'assets/demo.mp4':'assets/demo-2-trailer.mp4'
 const stamp=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')
-if(walkthroughReady){
-  $('#recording').innerHTML='<video controls playsinline preload="metadata" poster="assets/walkthrough.jpg" src="assets/walkthrough.mp4"><track kind="captions" srclang="en" label="English" src="assets/walkthrough.vtt" default></video>'
-}
-const tutorial=$('#recording video')
+let activeChapter=-1
 function chapter(i){
+  if(i<0 || activeChapter===i)return
+  activeChapter=i
   mark('#chapters',i)
-  if(tutorial)return
-  const [sec,title,body]=chapters[i]
-  $('#stepTime').textContent=stamp(sec)+' · Step 0'+(i+1)
-  $('#stepTitle').textContent=title
-  $('#stepText').textContent=body
+  $('#chapterText').textContent=chapters[i][2]
 }
-buttons('#chapters',chapters.map(([t,title])=>stamp(t)+'   '+title),i=>{
+buttons('#chapters',chapters.map(([t,title])=>stamp(t)+'\n'+title),i=>{
   chapter(i)
-  if(tutorial){tutorial.currentTime=chapters[i][0];tutorial.play()}
+  if(demoReady){
+    reel.currentTime=chapters[i][0]
+    reel.play()
+  }
 })
-if(tutorial)tutorial.ontimeupdate=()=>chapter(chapters.findLastIndex(([t])=>t<=tutorial.currentTime))
+if(demoReady)reel.ontimeupdate=()=>chapter(chapters.findLastIndex(([t])=>t<=reel.currentTime))
 chapter(0)
+function redirectOldDemo(){
+  if(['#showreel','#walkthrough'].includes(location.hash))location.replace('#video')
+}
+addEventListener('hashchange',redirectOldDemo)
+redirectOldDemo()

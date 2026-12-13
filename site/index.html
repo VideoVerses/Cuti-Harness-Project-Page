@@ -7,7 +7,7 @@
 </head>
 <body>
 <header><a class="brand" href="#overview"><img src="assets/logo.svg" width="34" height="34" alt="">Cuti Harness</a>
-<nav><a href="#showreel">Films</a><a href="#walkthrough">How to use</a><a href="#method">Method</a><a href="#comparison">Comparison</a><a href="#results">Results</a><a href="#source">Code</a></nav>
+<nav><a href="#video">Demo</a><a href="#gallery">Films</a><a href="#method">Method</a><a href="#comparison">Comparison</a><a href="#results">Results</a><a href="#source">Code</a></nav>
 <a class="product" href="https://newai.land/cuti-harness" target="_blank" rel="noopener">Product <span>↗</span></a>
 <button id="menu" aria-expanded="false" aria-label="Toggle navigation">☰</button></header>
 <main>
@@ -21,31 +21,23 @@
 <div class="actions">
 <a class="primary" href="#abstract"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M14 2v6h5M9 12h6M9 16h6"/></svg>Abstract</a>
 <a href="https://github.com/VideoVerses/Cuti-Harness" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 21v-4C1 17 1 7 5 6L5 2l5 2h4l5-2v4c4 2 4 11-3 11v4M8 20c-5 1-4-3-7-3"/></svg>Code</a>
-<a href="#showreel"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></svg>Showreel</a>
+<a href="#video"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></svg>Demo</a>
 </div></div>
 <div class="dock"><div><button id="play" aria-label="Play background clip">▶</button><span id="scene" aria-live="polite">Glass Tide · Turn 01</span></div>
-<a href="#showreel" aria-label="Scroll to showreel">↓</a>
+<a href="#video" aria-label="Scroll to video demonstration">↓</a>
 <div><span id="count">01 / 05</span><button id="prev" aria-label="Previous turn">←</button><button id="next" aria-label="Next turn">→</button></div></div>
 </section>
-<section class="wrap" id="showreel">
-<small>02 &nbsp; / &nbsp; Showreel</small>
-<h2>From a brief to a finished film.</h2>
-<p><span class="mock">Placeholder</span> An accelerated excerpt from <em>After the Rain</em> stands in for the project showreel.</p>
-<video id="reel" controls playsinline muted preload="metadata" src="assets/demo-2-trailer.mp4"></video>
-<div class="links"><a href="#walkthrough">Watch the walkthrough ↓</a><a href="#demo">Follow five turns ↓</a><a href="#gallery">Browse films ↓</a></div>
-</section>
-<section class="wrap" id="walkthrough">
-<small>02B &nbsp; / &nbsp; Video demonstration</small>
-<h2>Your first edit in Video Studio</h2>
-<p>Start with a two-shot film, change one shot and check the result before export.</p>
-<div class="split">
-<div id="recording">
-<div class="mock">Storyboard · Screen recording pending</div>
-<div class="draft" aria-live="polite"><small id="stepTime"></small><h3 id="stepTitle"></h3><p id="stepText"></p></div>
+<section class="wrap" id="video">
+<small>02 &nbsp; / &nbsp; Research demo</small>
+<h2>Video Demonstration</h2>
+<p>Follow one project from the first brief to the final cut. See how Cuti Harness revises a shot, restores earlier footage and extends the story.</p>
+<div class="cinema">
+<video id="reel" controls playsinline preload="metadata" aria-label="Research demo"></video>
+<p class="note" id="preview"><span class="mock">Preview</span> Accelerated excerpt from <em>After the Rain</em>. Select a chapter below to read the plan for the full demo.</p>
+<div id="chapters" role="group" aria-label="Demo chapters"></div>
+<p class="note" id="chapterText" aria-live="polite"></p>
 </div>
-<div id="chapters" aria-label="Walkthrough chapters"></div>
-</div>
-<div class="links"><a href="#source">Set up Video Studio ↓</a><a href="#demo">Explore a five-turn project ↓</a></div>
+<div class="links"><a href="#demo">Explore five turns ↓</a><a href="#gallery">Browse films ↓</a><a href="#source">Set up Video Studio ↓</a></div>
 </section>
 <section id="demo" class="wrap">
 <small>03 &nbsp; / &nbsp; Interactive creation</small><h2>One film, five conversations.</h2>
