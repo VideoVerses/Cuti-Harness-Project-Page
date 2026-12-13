@@ -97,7 +97,7 @@ footer .brand{width:100%;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-.byline{margin-top:22px;color:#d3e0ef;font-size:15px}
+.byline{margin:22px auto 0;max-width:90vw;color:#edf5ff;font-size:clamp(15px,1.25vw,19px);line-height:1.6;text-wrap:balance;text-shadow:0 1px 6px #000}
 .mock{display:inline-block;font:500 12px Figtree;letter-spacing:.03em;color:#ffe3ad;background:#241d14e6;border:1px solid #dcb77c66;border-radius:20px;padding:5px 11px;margin:4px}
 .hero .actions{margin-top:26px}
 .links,.films,.frames{display:flex;gap:20px;flex-wrap:wrap}
@@ -119,7 +119,7 @@ pre{padding:22px;background:#0a131f;color:#cbebff;line-height:1.85;overflow:auto
 @media(max-width:1050px){nav{gap:18px}}
 @media(max-width:720px){
 .films{grid-template-columns:1fr;gap:32px}
-.byline .mock{display:block;width:max-content;margin:6px auto}
+#overview{min-height:610px}
 .links{gap:14px;font-size:15px}
 }
 .draft{background:radial-gradient(ellipse at top right,#133555,#07121e 72%);border-radius:16px;padding:clamp(20px,3vw,42px);min-height:310px;margin-top:10px}
