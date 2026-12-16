@@ -91,13 +91,14 @@ function study(i){
   $('#legend').textContent=(i===3?'Ratings from 1 to 5':'Scores × 100')+'. Higher is better. '+legend+'.'
   $('table').setAttribute('aria-label',name)
   $('table').innerHTML='<thead><tr><th>Method</th>'+metrics.split(' ').map(m=>'<th>'+m+' ↑</th>').join('')+'</tr></thead><tbody>'+rows.map(([method,...values])=>'<tr class="'+(method===ours?'best':'')+'"><th scope="row">'+method+'</th>'+values.map(v=>'<td>'+v.toFixed(2)+'</td>').join('')+'</tr>').join('')+'</tbody>'
+  showExperiment(i)
 }
 buttons('#studies',studies.map(s=>s[0]),study)
-study(0)
 $('.actions a[href="#video"]').onclick=()=>$('#reel').play()
 $('#history').onclick=()=>select(4,true)
 document.addEventListener('play',event=>{
-  if(event.target.closest('#pair'))return
+  if(event.target.closest('#videoGrid'))return
+  pauseGroup()
   document.querySelectorAll('main video').forEach(v=>{if(v!==event.target)v.pause()})
 },true)
 
@@ -121,7 +122,7 @@ function capability(i){
   mark('#skills',i)
   const row=examples[i]
   $('#skillView').innerHTML='<h3>'+row[5]+'</h3>'+frames(i,1)+'<p class="note">Cuti Harness · '+row[7]+'</p><a href="#comparison" id="match">Compare this example ↓</a>'
-  $('#match').onclick=()=>comparison(i)
+  $('#match').onclick=()=>{study(0);comparison(i);$('#comparison').open=true}
 }
 function comparison(i){
   mark('#cases',i)
@@ -173,3 +174,141 @@ function redirectOldDemo(){
 }
 addEventListener('hashchange',redirectOldDemo)
 redirectOldDemo()
+const multiCases=[
+  {key:'timeline',title:'Shot order',metric:'TA',methods:['cuti','openmontage'],
+   task:'Assemble four existing shots in order — tea, record, tea, record.',
+   finding:'Cuti delivers all four shots. OpenMontage ends after a single tea shot. The archived execution records also confirm reuse of the original Cuti shots.',
+   stops:[[2,'Tea 1'],[7,'Record 1'],[12,'Tea 2'],[17,'Record 2']]},
+  {key:'coat',title:'Outfit recall',metric:'TA',methods:['cuti','openmontage'],
+   task:'Turn 5 · Start with the yellow-coat walk, then reuse the earlier navy-coat shot of the subject looking up.',
+   finding:'Cuti cuts from yellow to navy. OpenMontage delivers only a yellow-coat look-up shot and ends before the second shot.',
+   stops:[[1,'Opening'],[4.5,'Before cut'],[8,'Second shot']]},
+  {key:'vase',title:'Vase rotation',metric:'RS',methods:['cuti','videoweaver'],
+   task:'Turn 3 · Rotate the vase in close-up while keeping its base on the table.',
+   finding:'Watch the flower head. It turns from front-facing to nearly side-on in the Cuti shot while the base stays on the table. The change in VideoWeaver is smaller.'}
+]
+const longCases=[
+  {key:'studio',title:'Home studio',metric:'BC',starts:[0,47],
+   task:'Keep the same warm home studio, with acoustic panels, a recording desk and a patterned rug.',
+   finding:'Look at the walls and floor. Cuti keeps the warm panels and patterned rug visible across the two excerpts. The later ViMax shot shows a white backdrop and large studio lights.'}
+]
+const metricNames={TA:'Timeline accuracy',RS:'Revision success',BC:'Background consistency',CC:'Character consistency'}
+const methodNames={cuti:'Cuti Harness',openmontage:'OpenMontage',videoweaver:'VideoWeaver',movieagent:'MovieAgent',vimax:'ViMax'}
+const grid=$('#videoGrid'), seek=$('#syncPosition'), playAll=$('#syncPlay')
+let master,clips=[],playing=false,timer=0,limit=0
+function pauseGroup(){
+  playing=false
+  cancelAnimationFrame(timer)
+  clips.forEach(v=>v.pause())
+  playAll.textContent='Play all'
+}
+function clock(t){
+  seek.value=t
+  clips.forEach(v=>v.closest('figure').classList.toggle('finished',t>=v.duration-.01 && v.duration<limit-.15))
+  $('#syncClock').textContent=stamp(Math.floor(t))+' / '+stamp(Math.floor(limit))
+}
+function moveAll(t){
+  if(!limit)return
+  clips.forEach(v=>{
+    v.currentTime=Math.min(t,v.duration)
+    if(playing && t<v.duration && v.paused)v.play().catch(()=>{})
+  })
+  clock(Math.min(t,limit))
+}
+function tick(){
+  if(!playing)return
+  const t=master.currentTime
+  if(t>=limit-.04 || master.ended){pauseGroup();clock(limit);return}
+  for(const v of clips.filter(c=>c!==master && t<c.duration && !c.ended)){
+    if(!v.seeking && Math.abs(v.currentTime-t)>.2)v.currentTime=t
+  }
+  clock(t)
+  timer=requestAnimationFrame(tick)
+}
+function startGroup(){
+  if(!limit || playing)return
+  document.querySelectorAll('main video:not(#videoGrid video)').forEach(v=>v.pause())
+  if(Number(seek.value)>=limit-.05)moveAll(0)
+  playing=true
+  playAll.textContent='Pause all'
+  const group=clips
+  Promise.all(group.filter(v=>v.duration>Number(seek.value)).map(v=>v.play())).catch(()=>{
+    if(group===clips && playing){pauseGroup();$('#syncClock').textContent='Playback interrupted. Try again.'}
+  })
+  tick()
+}
+playAll.onclick=()=>playing?pauseGroup():startGroup()
+$('#syncReset').onclick=()=>{pauseGroup();moveAll(0);startGroup()}
+seek.oninput=()=>moveAll(Number(seek.value))
+function showExperiment(i,task=0){
+  pauseGroup()
+  clips=[]
+  grid.querySelectorAll('video').forEach(v=>{v.removeAttribute('src');v.load()})
+  grid.replaceChildren()
+  $('#comparison').hidden=i!==0
+  $('#visual-results').hidden=i>1
+  if(i>1)return
+  const long=i===1
+  const cases=long?longCases:multiCases
+  const {key,task:brief,finding,metric,starts,stops,methods}=cases[task]
+  $('#videoTasks').hidden=cases.length===1
+  $('#videoTasks').replaceChildren()
+  buttons('#videoTasks',cases.map(c=>c.title),j=>showExperiment(i,j))
+  mark('#videoTasks',task)
+  const benchmark=long?'ViMax-Bench · Home studio':'MultiTurnVideo-Bench'
+  $('#metricLink').textContent=benchmark+' · '+metricNames[metric]+' ('+metric+')'
+  const column=studies[i][2].split(' ').indexOf(metric)+1
+  $('table').querySelectorAll('th,td').forEach(cell=>cell.classList.toggle('metric',cell.cellIndex===column))
+  $('#taskPrompt').textContent=brief
+  $('#videoFinding').textContent=finding
+  const scope=starts?'Two six-second excerpts per method, aligned by time within each excerpt.':'Playback continues to the longest output. Shorter clips hold their final frame.'
+  $('#videoProvenance').textContent='Selected GPT-6 Luna examples where Codex-based Cuti better satisfies the highlighted constraint. '+scope+' The table reports aggregate scores across the benchmark.'
+  grid.className=starts?'excerptStudy':'longStudy'
+  limit=0
+  playAll.disabled=seek.disabled=$('#syncReset').disabled=true
+  $('#syncClock').textContent='Loading…'
+  seek.value=0
+  $('#jumpTimes').replaceChildren()
+
+  const points=stops||(starts?[[0,'Start'],[3.05,'Compare rooms'],[5.75,'End']]:[[0,'Start'],[2.5,'Middle'],[4.75,'End']])
+  buttons('#jumpTimes',points.map(([t,label])=>label+' · '+(t%1?t+' s':stamp(t))),j=>moveAll(points[j][0]))
+  const group=clips
+  for(const id of methods||['cuti','vimax']){
+    const method=methodNames[id]
+    const row=document.createElement('article')
+    row.innerHTML='<strong>'+method+'</strong>'
+    grid.append(row)
+    for(const part of starts||['']){
+      const file='assets/'+key+(starts?part:'')+'-'+id+'.mp4'
+      const label=starts?stamp(part)+' – '+stamp(part+6):'Delivered clip'
+      const fig=document.createElement('figure')
+      fig.innerHTML='<video muted playsinline preload="metadata" aria-label="'+method+' '+label+'"></video><a target="_blank" href="'+file+'">'+label+' ↗</a>'
+      row.append(fig)
+      const v=fig.querySelector('video')
+      clips.push(v)
+      v.onloadedmetadata=()=>{
+        v.nextElementSibling.textContent=label+' · '+v.duration.toFixed(1)+' s ↗'
+        if(group!==clips || !clips.every(c=>Number.isFinite(c.duration)))return
+        master=clips.reduce((a,b)=>a.duration>=b.duration?a:b)
+        limit=master.duration
+        seek.max=limit
+        playAll.disabled=seek.disabled=$('#syncReset').disabled=false
+        clock(0)
+      }
+      v.onerror=()=>{if(group===clips){pauseGroup();$('#syncClock').textContent='Video unavailable'}}
+      v.onclick=()=>playAll.click()
+      v.src=file
+    }
+  }
+}
+study(0)
+
+function openComparisonLink(){
+  if(location.hash==='#comparison'){
+    study(0)
+    $('#comparison').open=true
+    $('#comparison').scrollIntoView()
+  }
+}
+addEventListener('hashchange',openComparisonLink)
+openComparisonLink()

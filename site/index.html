@@ -7,7 +7,7 @@
 </head>
 <body>
 <header><a class="brand" href="#overview"><img src="assets/logo.svg" width="34" height="34" alt="">Cuti Harness</a>
-<nav><a href="#video">Demo</a><a href="#gallery">Films</a><a href="#method">Method</a><a href="#comparison">Comparison</a><a href="#results">Results</a><a href="#source">Code</a></nav>
+<nav><a href="#video">Demo</a><a href="#gallery">Films</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#source">Code</a></nav>
 <a class="product" href="https://newai.land/cuti-harness" target="_blank" rel="noopener">Product <span>↗</span></a>
 <button id="menu" aria-expanded="false" aria-label="Toggle navigation">☰</button></header>
 <main>
@@ -74,22 +74,35 @@
 <div class="tabs" id="skills"></div>
 <div id="skillView" aria-live="polite"></div>
 </section>
-<section class="wrap" id="comparison"><small>08 &nbsp; / &nbsp; Comparison</small><h2>Same request, different outcomes.</h2>
-<p>Compare keyframes from the paper. Each pair shows one method’s response to the same editing task.</p>
-<div class="tabs" id="cases"></div>
-<div id="caseView" aria-live="polite"></div>
-<div class="links"><a href="assets/example1.png" target="_blank">Revision figure ↗</a><a href="assets/example2.png" target="_blank">Reuse figure ↗</a></div>
-</section>
-<section id="benchmark" class="wrap"><small>09 &nbsp; / &nbsp; Benchmark</small><h2>MultiTurnVideo-Bench</h2>
+<section id="benchmark" class="wrap"><small>08 &nbsp; / &nbsp; Benchmark</small><h2>MultiTurnVideo-Bench</h2>
 <p>Can an agent change exactly what was requested and preserve the rest? Each turn specifies the requested edits, what must stay unchanged, the expected outputs and any assets to reuse.</p>
 <div class="stats"><div>19<span>Projects</span></div><div>5<span>Turns per project</span></div><div>95<span>Evaluated turns</span></div></div>
 <details><summary>How are turns scored?</summary><p>Turn success (TS) checks the complete request. Requirement satisfaction (ReqSat) counts individual constraints. Revision success (RS) covers editing turns. Correct reuse (CR) verifies historical assets, timeline accuracy (TA) checks shot order, and reference input accuracy (RIA) checks generation inputs.</p><a href="#results">See scores ↓</a></details>
 <details><summary>Explore the gift-box project</summary><p>Follow the references through initial generation, local revision, branching and restoration. The lower row shows which shots should survive each edit.</p><a href="assets/bench.png" target="_blank"><img loading="lazy" alt="Benchmark examples and five gift-box turns" src="assets/bench.png"></a></details></section>
-<section id="results" class="wrap"><small>10 &nbsp; / &nbsp; Experiments</small><h2>Experimental results</h2>
+<section id="results" class="wrap"><small>09 &nbsp; / &nbsp; Experiments</small><h2>Experimental results</h2>
 <div class="tabs" id="studies"></div><div aria-live="polite"><p id="caption"></p><div class="scroll"><table></table></div><p class="note" id="legend"></p></div>
+<div id="visual-results" hidden>
+<small id="metricLink"></small>
+<div class="tabs" id="videoTasks" aria-label="Video examples"></div>
+<p id="taskPrompt"></p>
+<div id="syncControls">
+<button id="syncPlay" disabled>Play all</button><button id="syncReset">Replay</button>
+<input type="range" aria-label="Shared video position" min="0" step="0.01" value="0" id="syncPosition" disabled>
+<output id="syncClock"></output>
+</div>
+<div id="jumpTimes"></div>
+<div id="videoGrid"></div>
+<p id="videoFinding"></p>
+<p class="note" id="videoProvenance"></p>
+</div>
+<details id="comparison"><summary>More multi-turn examples · Six keyframe comparisons</summary>
+<div class="tabs" id="cases"></div>
+<div id="caseView" aria-live="polite"></div>
+<div class="links"><a href="assets/example1.png" target="_blank">Revision figure ↗</a><a href="assets/example2.png" target="_blank">Reuse figure ↗</a></div>
+</details>
 <details><summary>Limitations</summary><p>Reusing the correct asset does not guarantee that the rendered scene matches the request. Human reviewers also gave pacing and transitions lower scores than the other criteria. Longer projects and more varied interactions remain open evaluation questions.</p></details>
 </section>
-<section class="wrap" id="source"><small>11 &nbsp; / &nbsp; Open source</small><h2>Run Cuti Harness locally.</h2>
+<section class="wrap" id="source"><small>10 &nbsp; / &nbsp; Open source</small><h2>Run Cuti Harness locally.</h2>
 <p>The agent plans edits, the runtime tracks dependencies and Video Studio lets you inspect the resulting timeline. Start with Node.js 22.19+ or 24+ and pnpm 11.x. See the repository for media tools and provider setup.</p>
 <pre><code>git clone https://github.com/VideoVerses/Cuti-Harness.git
 cd Cuti-Harness

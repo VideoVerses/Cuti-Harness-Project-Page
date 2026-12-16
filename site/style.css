@@ -141,3 +141,49 @@ pre{padding:22px;background:#0a131f;color:#cbebff;line-height:1.85;overflow:auto
 }
 @media(min-width:901px) and (max-width:990px){nav{gap:13px;font-size:14px}}
 #overview{grid-template-columns:minmax(0,1fr)}
+#visual-results{scroll-margin-top:90px;padding:28px 0;border-top:1px solid #ffffff28}
+#visual-results [hidden]{display:none}
+#visual-results small{display:block;margin-bottom:16px}
+#visual-results p{max-width:none;margin:14px 0}
+#videoTasks{margin:16px 0}
+#syncControls,#jumpTimes{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#syncControls{background:#101d2a;padding:12px 16px;border-radius:12px}
+#syncPlay{background:#c1e6ff;color:#061421;border-radius:28px;min-width:100px;padding:9px}
+#syncClock{font-variant-numeric:tabular-nums}
+#syncPosition{accent-color:#a9dcff;flex:1;cursor:pointer}
+#jumpTimes{margin:16px 0;color:#9adaff;font-size:14px}
+#videoGrid,.revisionStudy article{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#videoGrid.revisionStudy{grid-template-columns:1fr}
+.revisionStudy strong{grid-column:1/-1}
+#videoGrid article:first-child strong{color:#9ddaff}
+#videoGrid figure{margin:0}
+#videoGrid video{background:black;aspect-ratio:16/9;object-fit:contain;cursor:pointer;margin:8px 0}
+#videoGrid a{font-size:14px;color:#b9cede}
+#videoGrid article{border-top:1px solid #ffffff26;padding-top:14px}
+#videoGrid.revisionStudy article{row-gap:4px}
+@media(max-width:650px){
+#syncPosition{flex-basis:100%;order:4}
+#syncControls,#jumpTimes,#videoGrid,.revisionStudy article{gap:8px;font-size:13px}
+#videoGrid a{font-size:12px}
+#syncPlay{min-width:76px}
+}
+
+table .metric{background:#65bfff19;color:#bce4ff}
+#comparison{scroll-margin-top:90px}
+#results details[hidden]{display:none}
+
+@media(min-width:801px){
+  #videoGrid.revisionStudy{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #videoGrid.revisionStudy article{grid-template-columns:1fr}
+  .revisionStudy strong{grid-column:auto}
+}
+#syncControls{position:sticky;top:80px;z-index:2}
+@media(max-width:900px){#syncControls{top:66px}}
+#videoGrid figure{min-width:0}
+#videoGrid strong{display:block}
+#videoGrid video:hover{outline:1px solid #8cd6ff}
+
+#videoGrid figure{position:relative}
+#videoGrid .finished:after{content:'Clip ended';position:absolute;top:15px;left:8px;background:#06101eef;padding:5px 10px;border-radius:4px;font-size:13px}
+#videoGrid.excerptStudy figure+figure{margin-top:14px}
+@media(max-width:650px){#videoGrid a{font-size:11px}}
