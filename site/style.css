@@ -184,6 +184,5 @@ table .metric{background:#65bfff19;color:#bce4ff}
 #videoGrid video:hover{outline:1px solid #8cd6ff}
 
 #videoGrid figure{position:relative}
-#videoGrid .finished:after{content:'Clip ended';position:absolute;top:15px;left:8px;background:#06101eef;padding:5px 10px;border-radius:4px;font-size:13px}
 #videoGrid.excerptStudy figure+figure{margin-top:14px}
 @media(max-width:650px){#videoGrid a{font-size:11px}}

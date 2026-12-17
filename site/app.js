@@ -175,14 +175,12 @@ function redirectOldDemo(){
 addEventListener('hashchange',redirectOldDemo)
 redirectOldDemo()
 const multiCases=[
-  {key:'timeline',title:'Shot order',metric:'TA',methods:['cuti','openmontage'],
-   task:'Assemble four existing shots in order — tea, record, tea, record.',
-   finding:'Cuti delivers all four shots. OpenMontage ends after a single tea shot. The archived execution records also confirm reuse of the original Cuti shots.',
-   stops:[[2,'Tea 1'],[7,'Record 1'],[12,'Tea 2'],[17,'Record 2']]},
-  {key:'coat',title:'Outfit recall',metric:'TA',methods:['cuti','openmontage'],
-   task:'Turn 5 · Start with the yellow-coat walk, then reuse the earlier navy-coat shot of the subject looking up.',
-   finding:'Cuti cuts from yellow to navy. OpenMontage delivers only a yellow-coat look-up shot and ends before the second shot.',
-   stops:[[1,'Opening'],[4.5,'Before cut'],[8,'Second shot']]},
+  {key:'record',title:'Separate storylines',metric:'ReqSat',methods:['cuti','videoweaver'],
+   task:'Turn 3 · Push in on the record player. Keep cups and other tea props out of this storyline.',
+   finding:'Watch the left side at the start. Cuti keeps the turntable scene free of tea props. Two cups appear beside the turntable in the VideoWeaver shot.'},
+  {key:'fish',title:'Aquarium',metric:'ReqSat',methods:['cuti','videoweaver'],
+   task:'Turn 3 · Hold the camera still as small blue fish swim beside the aquatic plants.',
+   finding:'In the Cuti shot, three blue fish swim from the left toward the center. The VideoWeaver shot holds the framing, but no swimming fish are clearly visible.'},
   {key:'vase',title:'Vase rotation',metric:'RS',methods:['cuti','videoweaver'],
    task:'Turn 3 · Rotate the vase in close-up while keeping its base on the table.',
    finding:'Watch the flower head. It turns from front-facing to nearly side-on in the Cuti shot while the base stays on the table. The change in VideoWeaver is smaller.'}
@@ -192,7 +190,7 @@ const longCases=[
    task:'Keep the same warm home studio, with acoustic panels, a recording desk and a patterned rug.',
    finding:'Look at the walls and floor. Cuti keeps the warm panels and patterned rug visible across the two excerpts. The later ViMax shot shows a white backdrop and large studio lights.'}
 ]
-const metricNames={TA:'Timeline accuracy',RS:'Revision success',BC:'Background consistency',CC:'Character consistency'}
+const metricNames={ReqSat:'Requirement satisfaction',RS:'Revision success',BC:'Background consistency',CC:'Character consistency'}
 const methodNames={cuti:'Cuti Harness',openmontage:'OpenMontage',videoweaver:'VideoWeaver',movieagent:'MovieAgent',vimax:'ViMax'}
 const grid=$('#videoGrid'), seek=$('#syncPosition'), playAll=$('#syncPlay')
 let master,clips=[],playing=false,timer=0,limit=0
@@ -204,7 +202,6 @@ function pauseGroup(){
 }
 function clock(t){
   seek.value=t
-  clips.forEach(v=>v.closest('figure').classList.toggle('finished',t>=v.duration-.01 && v.duration<limit-.15))
   $('#syncClock').textContent=stamp(Math.floor(t))+' / '+stamp(Math.floor(limit))
 }
 function moveAll(t){
@@ -218,7 +215,7 @@ function moveAll(t){
 function tick(){
   if(!playing)return
   const t=master.currentTime
-  if(t>=limit-.04 || master.ended){pauseGroup();clock(limit);return}
+  if(master.ended){pauseGroup();clock(limit);return}
   for(const v of clips.filter(c=>c!==master && t<c.duration && !c.ended)){
     if(!v.seeking && Math.abs(v.currentTime-t)>.2)v.currentTime=t
   }
@@ -261,7 +258,7 @@ function showExperiment(i,task=0){
   $('table').querySelectorAll('th,td').forEach(cell=>cell.classList.toggle('metric',cell.cellIndex===column))
   $('#taskPrompt').textContent=brief
   $('#videoFinding').textContent=finding
-  const scope=starts?'Two six-second excerpts per method, aligned by time within each excerpt.':'Playback continues to the longest output. Shorter clips hold their final frame.'
+  const scope=starts?'Two six-second excerpts per method, aligned by time within each excerpt.':'Both original shots contain 124 frames at 24 fps and play at native speed.'
   $('#videoProvenance').textContent='Selected GPT-6 Luna examples where Codex-based Cuti better satisfies the highlighted constraint. '+scope+' The table reports aggregate scores across the benchmark.'
   grid.className=starts?'excerptStudy':'longStudy'
   limit=0
@@ -289,7 +286,7 @@ function showExperiment(i,task=0){
       v.onloadedmetadata=()=>{
         v.nextElementSibling.textContent=label+' · '+v.duration.toFixed(1)+' s ↗'
         if(group!==clips || !clips.every(c=>Number.isFinite(c.duration)))return
-        master=clips.reduce((a,b)=>a.duration>=b.duration?a:b)
+        master=clips.reduce((a,b)=>a.duration<=b.duration?a:b)
         limit=master.duration
         seek.max=limit
         playAll.disabled=seek.disabled=$('#syncReset').disabled=false
